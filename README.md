@@ -10,6 +10,6 @@ Suporte e automação de TI. Hoje estudando C# e criando APIs.
 ## Estatísticas do GitHub
 
 <p>
-  <img src="./profile/stats.svg?v=2" alt="Estatísticas" height="170" />
-  <img src="./profile/top-langs.svg?v=2" alt="Linguagens mais usadas" height="170" />
+  <img src="./profile/stats.svg?v=2" alt="Estatísticas" />
+  <img src="./profile/top-langs.svg?v=2" alt="Linguagens mais usadas" />
 </p>
