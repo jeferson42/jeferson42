@@ -1,0 +1,33 @@
+name: Atualizar estatísticas
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar README
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          data=$(gh api graphql -f query='query { user(login:"jeferson42") { contributionsCollection { totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions } repositories(ownerAffiliations: OWNER) { totalCount } } }')
+          c=$(jq -r '.data.user.contributionsCollection' <<< "$data")
+          {
+            echo "<!--STATS_START-->"
+            echo "| Commits | PRs | Issues | Revisões | Repositórios |"
+            echo "|:-:|:-:|:-:|:-:|:-:|"
+            echo "| $(jq -r .totalCommitContributions <<< "$c") | $(jq -r .totalPullRequestContributions <<< "$c") | $(jq -r .totalIssueContributions <<< "$c") | $(jq -r .totalPullRequestReviewContributions <<< "$c") | $(jq -r '.data.user.repositories.totalCount' <<< "$data") |"
+            echo "<!--STATS_END-->"
+          } > bloco.md
+          awk 'BEGIN{p=1} /<!--STATS_START-->/{while((getline l < "bloco.md")>0) print l; p=0} p{print} /<!--STATS_END-->/{p=1}' README.md > novo.md
+          mv novo.md README.md
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then git commit -m "Atualiza estatísticas"; git push; fi
