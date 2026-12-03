@@ -1,6 +1,6 @@
 ## Hi there 👋
 
-Suporte e automação de TI. Hoje estudando C# e criando APIs.
+Sou o Jeferson, desenvolvedor backend!
 
 ## Linguagens
 
